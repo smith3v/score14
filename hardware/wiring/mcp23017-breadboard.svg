@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="660" viewBox="0 0 1040 660" role="img" aria-labelledby="title desc">
+<title id="title">Waveshare controller to MCP23017 breadboard wiring</title>
+<desc id="desc">Controller U8 pins GPIO45, GPIO46, 3V3 and GND connect to expander SDA, SCL, VCC and GND via breadboard rows 2, 10, 6 and 12 respectively. Two 1 kΩ resistors in series pull each signal to 3.3 V.</desc>
+<rect width="1040" height="660" fill="#faf8f3"/>
+<text x="32" y="45" fill="#18323c" font-family="system-ui, sans-serif" font-size="30" font-weight="700" text-anchor="start">Waveshare controller → MCP23017</text>
+<text x="32" y="76" fill="#18323c" font-family="system-ui, sans-serif" font-size="17" font-weight="400" text-anchor="start">Draft bench wiring · 3.3 V logic · Disconnect USB and power before wiring</text>
+<rect x="24" y="103" width="280" height="419" rx="15" fill="#e3eff0"/>
+<rect x="320" y="103" width="400" height="419" rx="15" fill="#ffffff"/>
+<rect x="736" y="103" width="280" height="419" rx="15" fill="#e3eff0"/>
+<text x="44" y="139" fill="#18323c" font-family="system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="start">ESP32-S3-RGB-Matrix</text>
+<text x="44" y="166" fill="#18323c" font-family="system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">U8 · SH 1.0 mm · four wires</text>
+<text x="520" y="137" fill="#18323c" font-family="system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Breadboard</text>
+<text x="520" y="163" fill="#18323c" font-family="system-ui, sans-serif" font-size="15" font-weight="400" text-anchor="middle">One side of the center gap</text>
+<text x="758" y="139" fill="#18323c" font-family="system-ui, sans-serif" font-size="21" font-weight="700" text-anchor="start">MCP23017 expander</text>
+<text x="758" y="166" fill="#18323c" font-family="system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">15391 · PH 2.0 mm header</text>
+<text x="380" y="192" fill="#18323c" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="450" y="192" fill="#18323c" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="520" y="192" fill="#18323c" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">C</text>
+<text x="590" y="192" fill="#18323c" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">D</text>
+<text x="660" y="192" fill="#18323c" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">E</text>
+<text x="340" y="210" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">2</text>
+<path d="M380 218 L660 218" stroke="#e5e9e7" stroke-width="15" stroke-linecap="round"/>
+<circle cx="380" cy="218" r="4" fill="#8e9d9c"/>
+<circle cx="450" cy="218" r="4" fill="#8e9d9c"/>
+<circle cx="520" cy="218" r="4" fill="#8e9d9c"/>
+<circle cx="590" cy="218" r="4" fill="#8e9d9c"/>
+<circle cx="660" cy="218" r="4" fill="#8e9d9c"/>
+<text x="340" y="235" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">3</text>
+<path d="M380 243 L660 243" stroke="#e5e9e7" stroke-width="15" stroke-linecap="round"/>
+<circle cx="380" cy="243" r="4" fill="#8e9d9c"/>
+<circle cx="450" cy="243" r="4" fill="#8e9d9c"/>
+<circle cx="520" cy="243" r="4" fill="#8e9d9c"/>
+<circle cx="590" cy="243" r="4" fill="#8e9d9c"/>
+<circle cx="660" cy="243" r="4" fill="#8e9d9c"/>
+<text x="340" y="260" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">4</text>
+<path d="M380 268 L660 268" stroke="#e5e9e7" stroke-width="15" stroke-linecap="round"/>
+<circle cx="380" cy="268" r="4" fill="#8e9d9c"/>
+<circle cx="450" cy="268" r="4" fill="#8e9d9c"/>
+<circle cx="520" cy="268" r="4" fill="#8e9d9c"/>
+<circle cx="590" cy="268" r="4" fill="#8e9d9c"/>
+<circle cx="660" cy="268" r="4" fill="#8e9d9c"/>
+<text x="340" y="285" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">5</text>
+<path d="M380 293 L660 293" stroke="#e5e9e7" stroke-width="15" stroke-linecap="round"/>
+<circle cx="380" cy="293" r="4" fill="#8e9d9c"/>
+<circle cx="450" cy="293" r="4" fill="#8e9d9c"/>
+<circle cx="520" cy="293" r="4" fill="#8e9d9c"/>
+<circle cx="590" cy="293" r="4" fill="#8e9d9c"/>
+<circle cx="660" cy="293" r="4" fill="#8e9d9c"/>
+<text x="340" y="310" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">6</text>
+<path d="M380 318 L660 318" stroke="#e5e9e7" stroke-width="15" stroke-linecap="round"/>
+<circle cx="380" cy="318" r="4" fill="#8e9d9c"/>
+<circle cx="450" cy="318" r="4" fill="#8e9d9c"/>
+<circle cx="520" cy="318" r="4" fill="#8e9d9c"/>
+<circle cx="590" cy="318" r="4" fill="#8e9d9c"/>
+<circle cx="660" cy="318" r="4" fill="#8e9d9c"/>
+<text x="340" y="335" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">7</text>
+<path d="M380 343 L660 343" stroke="#e5e9e7" stroke-width="15" stroke-linecap="round"/>
+<circle cx="380" cy="343" r="4" fill="#8e9d9c"/>
+<circle cx="450" cy="343" r="4" fill="#8e9d9c"/>
+<circle cx="520" cy="343" r="4" fill="#8e9d9c"/>
+<circle cx="590" cy="343" r="4" fill="#8e9d9c"/>
+<circle cx="660" cy="343" r="4" fill="#8e9d9c"/>
+<text x="340" y="360" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">8</text>
+<path d="M380 368 L660 368" stroke="#e5e9e7" stroke-width="15" stroke-linecap="round"/>
+<circle cx="380" cy="368" r="4" fill="#8e9d9c"/>
+<circle cx="450" cy="368" r="4" fill="#8e9d9c"/>
+<circle cx="520" cy="368" r="4" fill="#8e9d9c"/>
+<circle cx="590" cy="368" r="4" fill="#8e9d9c"/>
+<circle cx="660" cy="368" r="4" fill="#8e9d9c"/>
+<text x="340" y="385" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">9</text>
+<path d="M380 393 L660 393" stroke="#e5e9e7" stroke-width="15" stroke-linecap="round"/>
+<circle cx="380" cy="393" r="4" fill="#8e9d9c"/>
+<circle cx="450" cy="393" r="4" fill="#8e9d9c"/>
+<circle cx="520" cy="393" r="4" fill="#8e9d9c"/>
+<circle cx="590" cy="393" r="4" fill="#8e9d9c"/>
+<circle cx="660" cy="393" r="4" fill="#8e9d9c"/>
+<text x="340" y="410" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">10</text>
+<path d="M380 418 L660 418" stroke="#e5e9e7" stroke-width="15" stroke-linecap="round"/>
+<circle cx="380" cy="418" r="4" fill="#8e9d9c"/>
+<circle cx="450" cy="418" r="4" fill="#8e9d9c"/>
+<circle cx="520" cy="418" r="4" fill="#8e9d9c"/>
+<circle cx="590" cy="418" r="4" fill="#8e9d9c"/>
+<circle cx="660" cy="418" r="4" fill="#8e9d9c"/>
+<text x="340" y="435" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">11</text>
+<path d="M380 443 L660 443" stroke="#e5e9e7" stroke-width="15" stroke-linecap="round"/>
+<circle cx="380" cy="443" r="4" fill="#8e9d9c"/>
+<circle cx="450" cy="443" r="4" fill="#8e9d9c"/>
+<circle cx="520" cy="443" r="4" fill="#8e9d9c"/>
+<circle cx="590" cy="443" r="4" fill="#8e9d9c"/>
+<circle cx="660" cy="443" r="4" fill="#8e9d9c"/>
+<text x="340" y="460" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle">12</text>
+<path d="M380 468 L660 468" stroke="#e5e9e7" stroke-width="15" stroke-linecap="round"/>
+<circle cx="380" cy="468" r="4" fill="#8e9d9c"/>
+<circle cx="450" cy="468" r="4" fill="#8e9d9c"/>
+<circle cx="520" cy="468" r="4" fill="#8e9d9c"/>
+<circle cx="590" cy="468" r="4" fill="#8e9d9c"/>
+<circle cx="660" cy="468" r="4" fill="#8e9d9c"/>
+<text x="44" y="224" fill="#116c87" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="start">1 · GPIO45</text>
+<text x="840" y="224" fill="#116c87" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="start">SDA</text>
+<path d="M212 218 L380 218" stroke="#116c87" stroke-width="4" stroke-linecap="round"/>
+<path d="M660 218 L814 218" stroke="#116c87" stroke-width="4" stroke-linecap="round"/>
+<circle cx="380" cy="218" r="5" fill="#116c87"/>
+<circle cx="660" cy="218" r="5" fill="#116c87"/>
+<text x="44" y="324" fill="#a13a2d" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="start">3 · 3V3</text>
+<text x="840" y="324" fill="#a13a2d" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="start">VCC</text>
+<path d="M212 318 L380 318" stroke="#a13a2d" stroke-width="4" stroke-linecap="round"/>
+<path d="M660 318 L814 318" stroke="#a13a2d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="380" cy="318" r="5" fill="#a13a2d"/>
+<circle cx="660" cy="318" r="5" fill="#a13a2d"/>
+<text x="44" y="424" fill="#65478f" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="start">2 · GPIO46</text>
+<text x="840" y="424" fill="#65478f" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="start">SCL</text>
+<path d="M212 418 L380 418" stroke="#65478f" stroke-width="4" stroke-linecap="round"/>
+<path d="M660 418 L814 418" stroke="#65478f" stroke-width="4" stroke-linecap="round"/>
+<circle cx="380" cy="418" r="5" fill="#65478f"/>
+<circle cx="660" cy="418" r="5" fill="#65478f"/>
+<text x="44" y="474" fill="#273740" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="start">4 · GND</text>
+<text x="840" y="474" fill="#273740" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="start">GND</text>
+<path d="M212 468 L380 468" stroke="#273740" stroke-width="4" stroke-linecap="round"/>
+<path d="M660 468 L814 468" stroke="#273740" stroke-width="4" stroke-linecap="round"/>
+<circle cx="380" cy="468" r="5" fill="#273740"/>
+<circle cx="660" cy="468" r="5" fill="#273740"/>
+<path d="M520 218 L520 268" stroke="#8a6324" stroke-width="3" stroke-linecap="round"/>
+<circle cx="520" cy="218" r="4" fill="#8a6324"/>
+<circle cx="520" cy="268" r="4" fill="#8a6324"/>
+<rect x="494" y="233.0" width="52" height="20" rx="5" fill="#fff0c8"/>
+<text x="520" y="247.0" fill="#64410b" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">1 kΩ</text>
+<path d="M590 268 L590 318" stroke="#8a6324" stroke-width="3" stroke-linecap="round"/>
+<circle cx="590" cy="268" r="4" fill="#8a6324"/>
+<circle cx="590" cy="318" r="4" fill="#8a6324"/>
+<rect x="564" y="283.0" width="52" height="20" rx="5" fill="#fff0c8"/>
+<text x="590" y="297.0" fill="#64410b" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">1 kΩ</text>
+<path d="M520 318 L520 368" stroke="#8a6324" stroke-width="3" stroke-linecap="round"/>
+<circle cx="520" cy="318" r="4" fill="#8a6324"/>
+<circle cx="520" cy="368" r="4" fill="#8a6324"/>
+<rect x="494" y="333.0" width="52" height="20" rx="5" fill="#fff0c8"/>
+<text x="520" y="347.0" fill="#64410b" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">1 kΩ</text>
+<path d="M590 368 L590 418" stroke="#8a6324" stroke-width="3" stroke-linecap="round"/>
+<circle cx="590" cy="368" r="4" fill="#8a6324"/>
+<circle cx="590" cy="418" r="4" fill="#8a6324"/>
+<rect x="564" y="383.0" width="52" height="20" rx="5" fill="#fff0c8"/>
+<text x="590" y="397.0" fill="#64410b" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">1 kΩ</text>
+<text x="44" y="503" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="start">Numbers refer to U8 pins.</text>
+<text x="758" y="503" fill="#18323c" font-family="system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="start">Leave INTA / INTB disconnected.</text>
+<text x="32" y="559" fill="#18323c" font-family="system-ui, sans-serif" font-size="20" font-weight="700" text-anchor="start">Reading the diagram</text>
+<text x="32" y="587" fill="#18323c" font-family="system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">Holes A–E on each numbered row are connected. Adjacent rows are isolated.</text>
+<text x="32" y="613" fill="#18323c" font-family="system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">Each resistor spans two rows. The two resistor pairs pull SDA and SCL up to 3.3 V.</text>
+<text x="32" y="639" fill="#18323c" font-family="system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">Identify wires by the connector markings and continuity, not by color.</text>
+</svg>
