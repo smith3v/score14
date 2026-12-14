@@ -1,7 +1,25 @@
 # Enclosure and battery operation
 
-This directory will contain editable CAD and verified STL/3MF exports.
-For now, it contains requirements and estimates only.
+Two panels, 660 mm wide · [OpenSCAD form study](score14-wedge.scad) · [iPhone USDZ preview](score14-wedge.usdz)
+
+One panel, 330 mm wide with 20 mm end ribs · [OpenSCAD form study](score14-wedge-single.scad) · [iPhone USDZ preview](score14-wedge-single.usdz)
+
+The single-panel concept has a near-equilateral side profile. Both slopes
+are nominally 60° to the table and meet a centered 15 mm button deck.
+The open base is 195 mm deep. The two-panel concept retains its 20°
+rearward tilt and 120 mm base. Both frames have open, braced backs. The control caps indicate positions only. Viewing angle,
+stability and button hardware clearance still need a physical mock-up.
+
+The single-panel sketch uses 10 mm internal ribs, 20 mm end ribs and
+12 mm rail stock. The assembled scoreboard must survive an accidental ball
+strike, including a hit to the display face. Verify on a representative
+assembly that the frame, display and board mounts stay intact and scoring
+still works. Impact resistance has yet to be tested.
+
+Mount all circuit boards behind the display. During detailed design, check
+that each board can pass through an opening, a driver can reach every
+fastener, and the harnesses can be connected and removed. Use the actual
+boards and connectors to decide whether a rear brace needs to be removable.
 
 ## Design after the bench test
 
