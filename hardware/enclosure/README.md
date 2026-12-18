@@ -4,6 +4,9 @@ The [OpenSCAD model](score14-frame.scad) houses one front-facing
 320 × 160 mm P5 panel (64 × 32 pixels) in a 330 mm wide frame. Keep the
 second panel as a spare. A future revision could mount it on the rear.
 
+See the [frame dimensions](dimensions.md) for supplier drawings, model dimensions
+and the measurements needed before placing mounts.
+
 The concept has a near-equilateral side profile. Both slopes are nominally
 60° to the table and meet a centered 15 mm button deck. The open base is
 195 mm deep. The back is open and braced. The control caps indicate
