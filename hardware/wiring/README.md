@@ -6,10 +6,8 @@ yet been verified on assembled hardware. See the [bill of materials](../bom.md).
 ```mermaid
 flowchart LR
   P["5 V / 3 A power bank"] -->|"POWER USB-C"| C["ESP32-S3"]
-  C -->|"HUB75 to IN"| A["Panel 1"]
-  A -.->|"OUT to IN, optional"| B["Panel 2"]
+  C -->|"HUB75 to IN"| A["Front panel"]
   C -->|"5 V / GND, VH4"| A
-  C -.->|"Separate 5 V / GND pair"| B
   C -->|"U8: I2C and 3.3 V"| M["MCP23017"]
   K["Buttons and BLE switch"] --- M
   M --> L["Blue status LED"]
@@ -135,8 +133,8 @@ Blink during the pairing window; stay lit only with an active connection.
 ## Moving to the Mini PCB and enclosure
 
 After a successful bench test, move the low-voltage button, indicator, and
-I²C wiring to the Mini PCB supplied in the Plusivo kit. HUB75 ribbons and
-the two 5 V power branches still connect to the panels as shown above.
+I²C wiring to the Mini PCB supplied in the Plusivo kit. The HUB75 ribbon and VH4
+power harness connect the controller directly to the front panel.
 
 1. **Keep a reference.** Disconnect USB and the power bank. Photograph the
    breadboard with row numbers visible and label both ends of each lead.
