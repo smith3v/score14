@@ -1,6 +1,6 @@
 # Enclosure and battery operation
 
-The [OpenSCAD model](score14-wedge-single.scad) houses one front-facing
+The [OpenSCAD model](score14-frame.scad) houses one front-facing
 320 × 160 mm P5 panel (64 × 32 pixels) in a 330 mm wide frame. Keep the
 second panel as a spare. A future revision could mount it on the rear.
 
