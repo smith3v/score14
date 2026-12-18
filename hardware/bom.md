@@ -53,7 +53,8 @@ ordering; the listing does not specify the terminals.
 ## Before ordering
 
 - The manual bench needs only one panel and one red button. The second panel
-  is for the larger build; the blue indicator and toggle are for the BLE stage.
+  is a spare for possible later use on the reverse side. The blue indicator
+  and toggle are for the BLE stage.
 - Replace the second red button in the reference basket with a maintained
   OFF/ON switch. [SparkFun COM-09276 / RB-Spa-262](https://eu.robotshop.com/products/on-off-toggle-switch)
   is an unselected candidate, not included in the total. Check terminal fit

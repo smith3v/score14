@@ -15,7 +15,7 @@
    press, the guarded reset, restart at 0:0, display stability, and
    peak power draw. In the gym, check readability at 10–20 m and
    look for banding or flicker on camera.
-5. If one panel is insufficient, test two and design the
+5. Design the single-panel
    [enclosure](../hardware/enclosure/README.md) from measured dimensions.
 
 Done when the board boots and can keep score without an app, BLE, the
