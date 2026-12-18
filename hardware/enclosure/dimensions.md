@@ -19,8 +19,8 @@ received. Physical measurements are pending.
 | Part | Published dimensions | Fit decision |
 |---|---|---|
 | SparkFun COM-11996 black (four) and COM-11992 red reset (one) | Family drawing shows a Ø5.77 cap, 5.75 barrel length, 9.94 nut across flats and 11.27 across corners. Cap tip to lug tip is about 27.3. | Verify barrel diameter, usable thread, washer and nut on each colour. A purchaser reported different red and black bodies. Allow room for soldered leads and a tool around the nut. [SparkFun drawing](https://cdn.sparkfun.com/datasheets/Components/Switches/com-11992.pdf) · [Part variation report](https://community.sparkfun.com/t/momentary-button-incorrect-documentation-and-image/65318) |
-| SparkFun COM-09276 maintained BLE toggle, candidate | Distributor lists Ø12.20 panel cutout and M12 × 0.75 bushing | A centred cutout leaves only 1.4 of deck on each side. Check washer diameter, lever sweep and body depth after switch selection. [Switch listing](https://www.digikey.com/en/products/detail/sparkfun-electronics/09276/17828024) |
-| DFRobot DFR0031-B blue BLE indicator | 30 × 22 board | Even its shorter side exceeds the 15-deep deck. Locate the board below or beside the strip and measure LED centre, lens projection and Gravity plug clearance before cutting the opening. [DFRobot specification](https://www.dfrobot.com/product-472.html/) |
+| SparkFun COM-09276 maintained BLE toggle, candidate | Distributor lists Ø12.20 panel cutout and M12 × 0.75 bushing | A centred cutout leaves 14.9 of deck on each side. Check washer diameter, lever sweep and body depth after switch selection. [Switch listing](https://www.digikey.com/en/products/detail/sparkfun-electronics/09276/17828024) |
+| DFRobot DFR0031-B blue BLE indicator | 30 × 22 board | Orienting the 22 dimension front to back leaves 20 total within the deck footprint. Check adjacent ribs and measure LED centre, lens projection and Gravity plug clearance before cutting the opening. [DFRobot specification](https://www.dfrobot.com/product-472.html/) |
 
 ## Existing frame geometry
 
@@ -28,19 +28,20 @@ These are design values from the [OpenSCAD form study](score14-frame.scad).
 
 | Feature | Model dimensions |
 |---|---|
-| Frame | 330 wide × 195 deep. Deck surface stands 155.9 above the base (180 × cos 30°). |
-| Sloping face and bezel | 180 along the slope, 60° to the table. The 320 × 160 aperture leaves 5 per side and 10 at each end of the slope before clipping. Bezel thickness is 3. |
-| Rails, ribs and control deck | 12 rail stock, 10 centre rib, 20 end ribs. Deck is 15 front to back and 12 thick. |
+| Frame | 330 wide × 242 deep. Deck surface stands 173.2 above the base (200 × cos 30°). |
+| Sloping face and bezel | 200 along the slope, 60° to the table. A centred 321 × 161 aperture leaves a proposed 0.5 gap around the panel. Bezel thickness is 2. |
+| Rails, ribs and control deck | 7 × 7 rail pads, 5 internal web width, 4 end web width. The front centre web is offset 27 horizontally towards the rear. Deck is 42 front to back and 2.5 thick. |
 | Control centres | Across the width from frame centre, the four score buttons sit at −96, −64, +48 and +80. Reset sits at +135. All lie on the deck centreline. |
 
-The panel proxy is 4 deep, so the supplier side view adds **10.8** before
-accounting for plugged cables. The aperture also matches the nominal panel
-outline exactly. Establish the seat, retaining overlap and assembly clearance
-from the actual panel and the position of the outermost LEDs.
+The frame clears the nominal 320 × 160 × 14.8 panel body in the OpenSCAD
+intersection check. The raised deck gives 20 of face length above and below
+the panel. Panel retainers, rear plugs and cable bends still need a measured
+layout.
 
-The **12-thick deck exceeds the 5.75 button barrel length** even before fitting
-the washer and nut. Size the removable control strip or a local recess using
-both button samples, then check nut engagement and free travel on a fit print.
+The proposed deck leaves 3.25 of the published 5.75 barrel length for the
+washer and nut. Check usable thread and free button travel with both button
+colours on a 2.5-thick fit sample. Check deck flex under a button press and
+the thinner webs under impact on a representative assembly.
 
 ## Measurements for the next CAD revision
 

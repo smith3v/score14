@@ -7,14 +7,14 @@ second panel as a spare. A future revision could mount it on the rear.
 See the [frame dimensions](dimensions.md) for supplier drawings, model dimensions
 and the measurements needed before placing mounts.
 
-The concept has a near-equilateral side profile. Both slopes are nominally
-60° to the table and meet a centered 15 mm button deck. The open base is
-195 mm deep. The back is open and braced. The control caps indicate
-positions only. Viewing angle, stability and button hardware clearance
-still need a physical mock-up.
+Both slopes are 60° to the table. The centered button deck is 42 mm deep,
+2.5 mm thick and 173.2 mm above the table. The open base is 242 mm deep.
+The front centre web sits behind the full-depth panel. The control caps
+indicate positions only. Viewing angle, stability and button hardware
+clearance still need a physical mock-up.
 
-The single-panel sketch uses 10 mm internal ribs, 20 mm end ribs and
-12 mm rail stock. The assembled scoreboard must survive an accidental ball
+The form study uses 5 mm internal webs, 4 mm end webs, 7 mm rail stock
+and a 2 mm front bezel. The assembled scoreboard must survive an accidental ball
 strike, including a hit to the display face. Verify on a representative
 assembly that the frame, display and board mounts stay intact and scoring
 still works. Impact resistance has yet to be tested.

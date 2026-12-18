@@ -1,13 +1,20 @@
 // Whole-enclosure form study. Millimetres. No mounting or print details.
 width = 330;
 display_width = 320;
+display_height = 160;
+display_depth = 14.8;
+panel_gap = 0.5;       // Proposed clearance at each edge
 bays = 2;
-face_length = 180;
+face_length = 200;
 tilt = 30;             // Rearward from vertical
-deck_depth = 15;       // Horizontal top surface
-rail = 12;
-rib = 10;
-end_rib = 20;
+deck_depth = 42;       // Horizontal top surface
+deck_thickness = 2.5;
+bezel_thickness = 2;
+rail = 7;
+rib = 5;
+end_rib = 4;
+centre_web_setback = 27; // Horizontal offset behind the panel
+panel_bottom = (face_length - display_height) / 2;
 
 height = face_length * cos(tilt);
 crest = face_length * sin(tilt);
@@ -31,19 +38,21 @@ module frame() {
     // Front bezel follows the panel plane; clip its ends at the base and deck.
     intersection() {
         face_plane() difference() {
-            translate([-half,0,-3]) cube([width,face_length,3]);
-            translate([-display_width/2,10,-4]) cube([display_width,160,5]);
+            translate([-half,0,-bezel_thickness]) cube([width,face_length,bezel_thickness]);
+            translate([-display_width/2-panel_gap, panel_bottom-panel_gap, -bezel_thickness-1])
+                cube([display_width+2*panel_gap, display_height+2*panel_gap, bezel_thickness+2]);
         }
         translate([-half,-rail,0]) cube([width,base_depth+rail,height]);
     }
     for (a = [front, toe])
         beam(-half+rib/2, a, half-rib/2, a, rib);
-    translate([-half, crest, height-rail]) cube([width, deck_depth, rail]);
+    translate([-half, crest, height-deck_thickness]) cube([width, deck_depth, deck_thickness]);
     // Transverse webs outline the side profile and carry the button deck.
     for (k = [0:bays]) {
         w = (k == 0 || k == bays) ? end_rib : rib;
         x = -half + end_rib/2 + k*(width-end_rib)/bays;
-        beam(x, front, x, crown, w);
+        setback = (k == 0 || k == bays) ? 0 : centre_web_setback;
+        beam(x, front + [setback,0], x, crown + [setback,0], w);
         beam(x, toe, x, heel, w);
         beam(x, front, x, toe, w);
     }
@@ -56,10 +65,11 @@ module frame() {
     }
 }
 
-// Display and score are visual references. Panel depth is provisional.
+// Display and score are visual references. Panel body follows the supplier outline.
 module face_plane() { rotate([90-tilt,0,0]) children(); }
 module panel() {
-    face_plane() translate([-display_width/2,10,-4]) cube([display_width,160,4]);
+    face_plane() translate([-display_width/2,panel_bottom,-display_depth])
+        cube([display_width,display_height,display_depth]);
 }
 module glyph(segments) {
     // Seven segments, ordered clockwise from the top, then the middle.
