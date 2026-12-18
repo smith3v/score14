@@ -6,10 +6,8 @@ yet been verified on assembled hardware. See the [bill of materials](../bom.md).
 ```mermaid
 flowchart LR
   P["5 V / 3 A power bank"] -->|"POWER USB-C"| C["ESP32-S3"]
-  C -->|"HUB75 to IN"| A["Panel 1"]
-  A -.->|"OUT to IN, optional"| B["Panel 2"]
+  C -->|"HUB75 to IN"| A["Front panel"]
   C -->|"5 V / GND, VH4"| A
-  C -.->|"Separate 5 V / GND pair"| B
   C -->|"U8: I2C and 3.3 V"| M["MCP23017"]
   K["Buttons and BLE switch"] --- M
   M --> L["Blue status LED"]
@@ -117,17 +115,15 @@ Blink during the pairing window; stay lit only with an active connection.
 ## Panels and power
 
 1. With power off, connect the controller HUB75 header to **IN** on the
-   first panel. For two panels, run a second ribbon from the first panel's
-   **OUT** to the second panel's **IN**. Side by side they give 128×32 px.
-2. Give each panel a separate VH4 power harness from the controller's
-   **+5V** and **GND** screw terminals. Verify polarity from the markings.
-   Panel current goes through those harnesses, not the breadboard or jumpers.
+   front panel. Leave its **OUT** connector free.
+2. Connect its VH4 power harness to the controller's **+5V** and **GND**
+   screw terminals. Verify polarity from the markings. Keep panel current
+   off the breadboard and jumper wires.
 3. For display testing, disconnect the Mac cable and supply 5 V through
-   **POWER USB-C** from the power bank. Start at low brightness with one panel.
-   A 5 V / 3 A source supplies up to 15 W for the whole setup, while two
-   panels can require up to 40 W plus the controller. Connect the second
-   panel with power off, limit brightness, and measure total current and
-   voltage. Full brightness and a full-white test exceed this source's budget.
+   **POWER USB-C** from the power bank. A 5 V / 3 A source supplies up to
+   15 W for the whole setup. The panel alone can require up to 20 W. Start
+   at low brightness and measure total current and voltage. A full-white
+   test at full brightness can exceed this source's budget.
 4. At working brightness check score readability in Stream14 test footage,
    verify the buttons, and confirm the scoreboard restarts at 0:0.
 
@@ -137,8 +133,8 @@ Blink during the pairing window; stay lit only with an active connection.
 ## Moving to the Mini PCB and enclosure
 
 After a successful bench test, move the low-voltage button, indicator, and
-I²C wiring to the Mini PCB supplied in the Plusivo kit. HUB75 ribbons and
-the two 5 V power branches still connect to the panels as shown above.
+I²C wiring to the Mini PCB supplied in the Plusivo kit. The HUB75 ribbon and VH4
+power harness connect the controller directly to the front panel.
 
 1. **Keep a reference.** Disconnect USB and the power bank. Photograph the
    breadboard with row numbers visible and label both ends of each lead.
@@ -167,4 +163,4 @@ the two 5 V power branches still connect to the panels as shown above.
    edge holder. Keep solder joints clear of fasteners and the panel back.
    Anchor the harnesses to the frame for strain relief. Check cover fit,
    wire clearance, and access to USB and other connectors before powering
-   up at low brightness with one panel and then two.
+   up at low brightness with the front panel.

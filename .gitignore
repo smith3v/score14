@@ -8,3 +8,8 @@ build/
 DerivedData/
 xcuserdata/
 *.xcuserstate
+
+# Local enclosure previews and print exports
+/hardware/enclosure/**/*.usdz
+/hardware/enclosure/**/*.stl
+/hardware/enclosure/**/*.3mf

@@ -1,19 +1,18 @@
 // Whole-enclosure form study. Millimetres. No mounting or print details.
-panels_across = is_undef(panel_count) ? 2 : panel_count;
-width = 330 * panels_across;
-display_width = 320 * panels_across;
-bays = 2 * panels_across;
+width = 330;
+display_width = 320;
+bays = 2;
 face_length = 180;
-tilt = panels_across == 1 ? 30 : 20;             // Rearward from vertical
+tilt = 30;             // Rearward from vertical
 deck_depth = 15;       // Horizontal top surface
-rail = panels_across == 1 ? 12 : 6;
-rib = panels_across == 1 ? 10 : 5;
-end_rib = panels_across == 1 ? 20 : rib;
+rail = 12;
+rib = 10;
+end_rib = 20;
 
 height = face_length * cos(tilt);
 crest = face_length * sin(tilt);
 // The single-panel deck is centered between two equal slopes.
-base_depth = panels_across == 1 ? 2 * crest + deck_depth : 120;
+base_depth = 2 * crest + deck_depth;
 half = width / 2;
 front = [0, 0];
 toe = [base_depth - rail, 0];
@@ -59,9 +58,8 @@ module frame() {
 
 // Display and score are visual references. Panel depth is provisional.
 module face_plane() { rotate([90-tilt,0,0]) children(); }
-module panels() {
-    face_plane() for (i = [0:panels_across-1])
-        translate([-display_width/2 + 320*i,10,-4]) cube([320,160,4]);
+module panel() {
+    face_plane() translate([-display_width/2,10,-4]) cube([display_width,160,4]);
 }
 module glyph(segments) {
     // Seven segments, ordered clockwise from the top, then the middle.
@@ -87,11 +85,11 @@ module caps(positions) {
             cylinder(h=3,d=10,$fn=32);
 }
 
-button_positions = panels_across == 1 ? [-96,-64,48,80] : [-150,-118,118,150];
-reset_position = panels_across == 1 ? 135 : 235;
+button_positions = [-96,-64,48,80];
+reset_position = 135;
 
 color("SlateGray") frame();
-color("#16222b") panels();
+color("#16222b") panel();
 color("Orange") score();
 color("DimGray") caps(button_positions);
 color("FireBrick") caps([reset_position]);

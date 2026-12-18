@@ -7,9 +7,12 @@
   Keep the first milestone fully usable without iOS, BLE, Wi-Fi, Dash14,
   or Stream14. Do not couple the firmware's scoring logic to I/O.
 - Keep the BOM in [hardware/bom.md](hardware/bom.md), wiring in
-  [hardware/wiring/](hardware/wiring/README.md), and editable CAD sources
-  and intentional print exports in [hardware/enclosure/](hardware/enclosure/README.md).
+  [hardware/wiring/](hardware/wiring/README.md), and enclosure models in
+  [hardware/enclosure/](hardware/enclosure/README.md).
   Update the wiring table and diagram together if pin assignments change.
+- Do not commit binary files. For enclosure models, commit only the
+  editable OpenSCAD (`.scad`) sources. Generate preview and print files
+  such as USDZ, STL, and 3MF locally and keep them out of Git.
 - Separate a design proposal, a datasheet limit, and a bench measurement.
   Record hardware revision, test setup, power source, and measurements
   before marking hardware changes verified. Never power a matrix from
