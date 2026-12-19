@@ -1,9 +1,17 @@
 // Whole-enclosure form study. Millimetres. No mounting or print details.
-width = 330;
+width = 360;
 display_width = 320;
 display_height = 160;
 display_depth = 14.8;
-panel_gap = 0.5;       // Proposed clearance at each edge
+opening_width = 332;
+opening_height = 162;
+mount_x = 172;
+mount_rows = [42, 100, 158];
+mount_length = 14;
+ear_thickness = 3;
+boss_depth = 9;
+screw_clearance = 3.4;  // M3 clearance in the removable ears
+insert_pocket = 4.2;   // Layout diameter, match the selected insert before printing
 bays = 2;
 face_length = 200;
 tilt = 30;             // Rearward from vertical
@@ -39,11 +47,13 @@ module frame() {
     intersection() {
         face_plane() difference() {
             translate([-half,0,-bezel_thickness]) cube([width,face_length,bezel_thickness]);
-            translate([-display_width/2-panel_gap, panel_bottom-panel_gap, -bezel_thickness-1])
-                cube([display_width+2*panel_gap, display_height+2*panel_gap, bezel_thickness+2]);
+            translate([-opening_width/2,(face_length-opening_height)/2,-bezel_thickness-1])
+                cube([opening_width,opening_height,bezel_thickness+2]);
+            mount_holes(insert_pocket, -bezel_thickness-1, bezel_thickness+2);
         }
         translate([-half,-rail,0]) cube([width,base_depth+rail,height]);
     }
+    face_plane() frame_mounts();
     for (a = [front, toe])
         beam(-half+rib/2, a, half-rib/2, a, rib);
     translate([-half, crest, height-deck_thickness]) cube([width, deck_depth, deck_thickness]);
@@ -62,6 +72,21 @@ module frame() {
         x2 = x1 + (width-end_rib)/bays;
         beam(x1, k%2==0 ? toe : heel, x2, k%2==0 ? heel : toe, rib);
         beam(x1, k%2==0 ? front : toe, x2, k%2==0 ? toe : front, rib);
+    }
+}
+
+module mount_holes(diameter, bottom, depth) {
+    for (side = [-1,1], y = mount_rows)
+        translate([side*mount_x,y,bottom]) cylinder(d=diameter,h=depth,$fn=32);
+}
+
+module frame_mounts() {
+    difference() {
+        for (side = [-1,1], y = mount_rows)
+            scale([side,1,1])
+                translate([opening_width/2,y-mount_length/2,-boss_depth])
+                    cube([half-opening_width/2,mount_length,boss_depth]);
+        mount_holes(insert_pocket, -6, 7);
     }
 }
 
@@ -84,8 +109,22 @@ power_opening = [105, 100, 22, 16];
 
 module carrier() {
     face_plane() difference() {
-        translate([-carrier_width/2,(face_length-carrier_height)/2,carrier_back])
-            cube([carrier_width,carrier_height,carrier_thickness]);
+        union() {
+            translate([-carrier_width/2,(face_length-carrier_height)/2,carrier_back])
+                cube([carrier_width,carrier_height,carrier_thickness]);
+            for (side = [-1,1], y = mount_rows)
+                scale([side,1,1]) {
+                    // The return passes through the opening beside the display.
+                    translate([161,y-mount_length/2,carrier_back])
+                        cube([3,mount_length,ear_thickness-carrier_back]);
+                    translate([159,y-mount_length/2,carrier_back])
+                        cube([5,mount_length,carrier_thickness]);
+                    // The front-facing ear stops against the frame boss.
+                    translate([163,y-mount_length/2,0])
+                        cube([12.5,mount_length,ear_thickness]);
+                }
+        }
+        mount_holes(screw_clearance, -1, ear_thickness+2);
         for (opening = [hub75_opening, power_opening])
             translate([opening[0]-opening[2]/2,opening[1]-opening[3]/2,carrier_back-1])
                 cube([opening[2],opening[3],carrier_thickness+2]);

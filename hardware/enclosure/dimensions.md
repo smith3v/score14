@@ -28,8 +28,8 @@ These are design values from the [OpenSCAD form study](score14-frame.scad).
 
 | Feature | Model dimensions |
 |---|---|
-| Frame | 330 wide × 242 deep. Deck surface stands 173.2 above the base (200 × cos 30°). |
-| Sloping face and bezel | 200 along the slope, 60° to the table. A centred 321 × 161 aperture leaves a proposed 0.5 gap around the panel. Bezel thickness is 2. |
+| Frame | 360 wide × 242 deep. Deck surface stands 173.2 above the base (200 × cos 30°). |
+| Sloping face and bezel | 200 along the slope, 60° to the table. A centred 332 × 162 front opening lets the assembled module pass through. Bezel thickness is 2. |
 | Rails, ribs and control deck | 7 × 7 rail pads, 5 internal web width, 4 end web width. The front centre web is offset 34 horizontally towards the rear. Deck is 42 front to back and 2.5 thick. |
 | Control centres | Across the width from frame centre, the four score buttons sit at −96, −64, +48 and +80. Reset sits at +135. All lie on the deck centreline. |
 
@@ -42,6 +42,16 @@ The proposed deck leaves 3.25 of the published 5.75 barrel length for the
 washer and nut. Check usable thread and free button travel with both button
 colours on a 2.5-thick fit sample. Check deck flex under a button press and
 the thinner webs under impact on a representative assembly.
+
+## Front-loading interface
+
+The 320 × 160 screen has 6 of nominal clearance per side and 1 at each end
+of the opening. The widest section of the plate that passes through is 328,
+leaving 2 per side. The six front ears stay outside the opening and sit on
+reinforced bosses. The M3 screw centres are at x = ±172, with three rows at
+42, 100 and 158 along the slope from the bottom. The ears have 3.4 clearance
+holes and the model has 4.2 pockets for metal inserts. Match the pockets to
+the selected inserts before printing.
 
 ## Mounting plate layout
 

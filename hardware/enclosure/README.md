@@ -1,7 +1,7 @@
 # Enclosure and battery operation
 
 The [OpenSCAD model](score14-frame.scad) houses one front-facing
-320 × 160 mm P5 panel (64 × 32 pixels) in a 330 mm wide frame. Keep the
+320 × 160 mm P5 panel (64 × 32 pixels) in a 360 mm wide frame. Keep the
 second panel as a spare. A future revision could mount it on the rear.
 
 See the [frame dimensions](dimensions.md) for supplier drawings, model dimensions
@@ -27,10 +27,23 @@ to its rear face on standoffs. Two separate openings serve the HUB75 ribbon and
 the VH4 panel power harness. Reserve rear access for a connector bracket and
 strain relief at each opening.
 
-The model shows the plate and provisional connector and board envelopes.
-Use the actual panel inserts, mated connectors and boards to lay out the
-fasteners, brackets and plate-to-frame attachment. Check whether the assembled
-plate can be installed and removed or a rear brace needs to come off first.
+### Installing the display module
+
+1. On the bench, attach the display and boards to the plate and connect the
+   HUB75 and panel power harnesses.
+2. Feed the module straight in from the front, perpendicular to the display
+   face. Its side ears seat against the frame's six reinforced screw bosses,
+   three per side. Install the six M3 screws from the front into captive metal
+   threads. Use the same access to remove them during servicing.
+3. Through the open rear, plug in the frame-mounted buttons and the BLE
+   indicator when fitted. Keep these harnesses on the frame side until the
+   module is seated. For removal, disconnect the harnesses from the rear before
+   backing out the six screws and pulling the module forward.
+
+The model shows the screw seats and provisional connector and board envelopes.
+Confirm the insert fit, screw length, clamp load, actual board mounts and
+plug access on a physical mock-up. Test repeated insertion and removal and
+check the mounts after an impact test.
 
 ## Design after the bench test
 
