@@ -3,6 +3,19 @@
 The [OpenSCAD model](score14-frame.scad) shows the frame and removable display
 module. The display is recessed to leave room for a future clear guard.
 
+## Key dimensions
+
+| Feature | Nominal size (mm) |
+| --- | --- |
+| Frame (width × depth × height to deck) | 374 × 242 × 173.2 |
+| Front opening | 354 × 162 |
+| Display | 320 × 160 × 14.8 |
+| Mounting plate | 352 × 140 × 3 |
+| Display recess behind bezel | 4 |
+| Control deck (depth × thickness) | 42 × 2.5 |
+
+See the [dimension reference](dimensions.md) for component and mounting details.
+
 ## Assembly
 
 1. Attach the display to the front of the mounting plate and the boards to the
@@ -25,8 +38,3 @@ prototype, verify repeated removal, stability and continued scoring after an
 accidental ball strike. Aim for an assembled weight under 2 kg with the power
 source external. Follow the [wiring guide](../wiring/README.md) for power and
 the [test plan](../../docs/plan.md) for bench and gym checks.
-
-Component references for fit checks are the [display drawing](https://www.waveshare.com/img/devkit/accBoard/RGB-Matrix-P5-64x32/RGB-Matrix-P5-64x32-details-size.jpg),
-[controller drawing](https://docs.waveshare.com/assets/images/ESP32-S3-RGB-Matrix-details-size-d5ed61065e3026d02eedee0b5630553c.webp),
-[expander manual](https://www.waveshare.com/wiki/MCP23017_IO_Expansion_Board)
-and [button drawing](https://cdn.sparkfun.com/datasheets/Components/Switches/com-11992.pdf).
