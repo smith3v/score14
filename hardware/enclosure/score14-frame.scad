@@ -18,9 +18,10 @@ tilt = 30;             // Rearward from vertical
 deck_depth = 42;       // Horizontal top surface
 deck_thickness = 2.5;
 bezel_thickness = 2;
-rail = 7;
-rib = 5;
-end_rib = 4;
+rail = 9;
+brace_stock = 7;
+rib = 7;
+end_rib = 10;
 centre_web_setback = 34; // Horizontal offset behind the panel
 panel_bottom = (face_length - display_height) / 2;
 
@@ -43,10 +44,10 @@ carrier_front = -display_recess-display_depth-carrier_gap;
 carrier_back = carrier_front-carrier_thickness;
 
 // A rib joins two rectangular pads. Each anchor gives its front/lower corner.
-module beam(x1, a, x2, b, w) {
+module beam(x1, a, x2, b, w, stock=rail) {
     hull() {
-        translate([x1-w/2, a[0], a[1]]) cube([w, rail, rail]);
-        translate([x2-w/2, b[0], b[1]]) cube([w, rail, rail]);
+        translate([x1-w/2, a[0], a[1]]) cube([w, stock, stock]);
+        translate([x2-w/2, b[0], b[1]]) cube([w, stock, stock]);
     }
 }
 
@@ -63,24 +64,34 @@ module frame() {
         }
         translate([-half,-rail,0]) cube([width,base_depth+rail,height]);
     }
-    for (a = [front, toe])
+    for (a = [front, toe, crown, heel])
         beam(-half+rib/2, a, half-rib/2, a, rib);
+    // Tie the tops of the recessed side walls into the control deck.
+    for (side = [-1,1])
+        scale([side,1,1]) hull() {
+            face_plane() translate([half-end_rib,face_length-22,carrier_back])
+                cube([end_rib,10,9]);
+            translate([half-end_rib,crest,height-rail])
+                cube([end_rib,2*rail,rail]);
+        }
     translate([-half, crest, height-deck_thickness]) cube([width, deck_depth, deck_thickness]);
     // Transverse webs outline the side profile and carry the button deck.
     for (k = [0:bays]) {
         w = (k == 0 || k == bays) ? end_rib : rib;
         x = -half + end_rib/2 + k*(width-end_rib)/bays;
+        stock = (k == 0 || k == bays) ? rail : brace_stock;
         setback = (k == 0 || k == bays) ? 0 : centre_web_setback;
-        beam(x, front + [setback,0], x, crown + [setback,0], w);
-        beam(x, toe, x, heel, w);
-        beam(x, front, x, toe, w);
+        beam(x, front + [setback,0], x, [crest+setback,height-stock], w, stock);
+        beam(x, toe, x, heel, w, stock);
+        beam(x, front, x, toe, w, stock);
     }
     // Alternate diagonals in the rear and base planes. Bays stay open.
+    brace_heel = heel + [0, rail-brace_stock];
     for (k = [0:bays-1]) {
         x1 = -half + end_rib/2 + k*(width-end_rib)/bays;
         x2 = x1 + (width-end_rib)/bays;
-        beam(x1, k%2==0 ? toe : heel, x2, k%2==0 ? heel : toe, rib);
-        beam(x1, k%2==0 ? front : toe, x2, k%2==0 ? toe : front, rib);
+        beam(x1, k%2==0 ? toe : brace_heel, x2, k%2==0 ? brace_heel : toe, rib, brace_stock);
+        beam(x1, k%2==0 ? front : toe, x2, k%2==0 ? toe : front, rib, brace_stock);
     }
 }
 

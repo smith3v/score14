@@ -13,8 +13,12 @@ The front centre web sits behind the full-depth panel. The control caps
 indicate positions only. Viewing angle, stability and button hardware
 clearance still need a physical mock-up.
 
-The form study uses 5 mm internal webs, 4 mm end webs, 7 mm rail stock
-and a 2 mm front bezel. The assembled scoreboard must survive an accidental ball
+The continuous front side walls join the base at the bottom and blend
+into the control deck at the top. Cross rails run along the front and back
+of the base and under both long edges of the deck. The model uses 9 mm
+perimeter rail stock, 10 mm end webs, 7 mm internal braces and a 2 mm
+front bezel.
+The assembled scoreboard must survive an accidental ball
 strike, including a hit to the display face. Verify on a representative
 assembly that the frame, display and board mounts stay intact and scoring
 still works. Impact resistance has yet to be tested.
