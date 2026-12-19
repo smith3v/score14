@@ -1,73 +1,43 @@
-# Enclosure and battery operation
+# Enclosure
 
-The [OpenSCAD model](score14-frame.scad) houses one front-facing
-320 × 160 mm P5 panel (64 × 32 pixels) in a 330 mm wide frame. Keep the
-second panel as a spare. A future revision could mount it on the rear.
+The [OpenSCAD model](score14-frame.scad) shows the frame and removable display
+module. The display is recessed to leave room for a future clear guard.
 
-The concept has a near-equilateral side profile. Both slopes are nominally
-60° to the table and meet a centered 15 mm button deck. The open base is
-195 mm deep. The back is open and braced. The control caps indicate
-positions only. Viewing angle, stability and button hardware clearance
-still need a physical mock-up.
+## Component dimensions
 
-The single-panel sketch uses 10 mm internal ribs, 20 mm end ribs and
-12 mm rail stock. The assembled scoreboard must survive an accidental ball
-strike, including a hit to the display face. Verify on a representative
-assembly that the frame, display and board mounts stay intact and scoring
-still works. Impact resistance has yet to be tested.
+Catalogue values in millimetres. Confirm fit when the parts arrive.
 
-Mount all circuit boards behind the display. During detailed design, check
-that each board can pass through an opening, a driver can reach every
-fastener, and the harnesses can be connected and removed. Use the actual
-boards and connectors to decide whether a rear brace needs to be removable.
+| Component | Mounting dimensions (mm) |
+| --- | --- |
+| [Waveshare P5 display 25848](https://www.waveshare.com/img/devkit/accBoard/RGB-Matrix-P5-64x32/RGB-Matrix-P5-64x32-details-size.jpg) | 320 × 160 × 14.8 body |
+| [Waveshare ESP32-S3 driver 34422](https://docs.waveshare.com/assets/images/ESP32-S3-RGB-Matrix-details-size-d5ed61065e3026d02eedee0b5630553c.webp) | 50.01 × 42 outline, 15.7 total depth, 42.54 between power terminal centres |
+| [Waveshare MCP23017 15391](https://www.mikrocontroller.net/attachment/614820/MCP2307_IO_Expansion_Board_User_Manual_EN.pdf#page=2) | 38 × 23 board, Ø2 mounting holes |
+| [SparkFun score and reset buttons](https://cdn.sparkfun.com/datasheets/Components/Switches/com-11992.pdf) | 5.75 barrel length, 9.94 nut across flats, 27.3 tip to solder lug |
+| [DFRobot DFR0031-B BLE indicator](https://www.dfrobot.com/product-472.html/) | 30 × 22 board |
+| Plusivo Mini PCB | Measure the supplied board and populated height |
 
-## Design after the bench test
+The button figures come from the family drawing. Check both colours before
+drilling. See the [frame dimensions](dimensions.md) for the enclosure geometry.
 
-- Use a lightweight ribbed PETG perimeter frame with soft corner protection
-  rather than a solid, heavy back panel. Use the panel mounting holes,
-  standoffs for the controller, nuts for the buttons, and strain relief for
-  the harnesses. Leave service access and ventilation. A clear polycarbonate
-  front guard is an option; check thickness on a mock-up.
-- Check the printer's build volume and measure the actual mounting holes
-  and connectors before splitting the frame for printing.
+## Assembly
 
-## Weight and external power
+1. Attach the display to the front of the mounting plate and the boards to the
+   back. Connect the HUB75 ribbon and panel power harness.
+2. Slide the module in from the front until the plate rests on the side ledges.
+   Secure it with six M3 screws into metal inserts.
+3. From the rear, connect the frame-mounted buttons and the BLE indicator when
+   fitted. Disconnect these leads before pulling the module out for service.
 
-- Aim for **under 2 kg** with the panel, frame, controller, buttons, fasteners,
-  and wiring. The power supply and power bank stay outside the enclosure and
-  weight budget. Earlier 500 g and 1 kg figures were not hard limits.
-- Treat the **665 g** in the [Waveshare listing](https://www.waveshare.com/product/rgb-matrix-p5-64x32.htm)
-  as a catalog figure. Weigh the bare panel and other parts and check the
-  slicer's frame estimate before printing.
-- Provide one external power input. A suitable bench supply or portable
-  power bank can feed it; confirm the connector, current margin, and strain
-  relief after measurements. A USB-C source's advertised wattage does not
-  establish its current at 5 V.
+## Before printing
 
-## Power and gym checks
+- Measure the display inserts, board mounts and mated connectors. Check cable
+  bends, strain relief and tool access with the module installed.
+- Fit-test the buttons and check that they move freely with the washers and
+  nuts installed.
+- For a front guard, check clearance to the display with the guard deflected.
 
-- The panel budget is up to **4 A at 5 V / 20 W**, excluding the controller. Measure actual draw with large
-  digits on a black background and moderate brightness. Make brightness
-  adjustable and check readability, camera banding or flicker, and connectivity.
-- Higher-voltage USB-C PD with a regulated 5 V DC-DC converter is only a
-  candidate for the portable version. Verify supported profiles, actual
-  current, margin, wiring, connectors, fusing, and heat before choosing it.
-- Estimate runtime as **usable Wh ÷ measured average W**. For example,
-  20,000 mAh at 3.7 V and 82% assumed efficiency is about 61 Wh, or roughly
-  six hours at 10 W. Confirm with a sustained test; this is not a runtime claim.
-- The initial rough estimate was one to two weekends for a functional
-  prototype without a finished enclosure. CAD, printing, and field tests
-  are separate.
-
-## Bluetooth indicator and controls
-
-Allow for the **DFRobot DFR0031-B, 30 × 22 mm**, and its connector next to
-the BLE switch. Measure the actual module before placing the mounts and
-LED opening. It should remain visible independently of the matrix
-without dazzling the operator.
-
-Use a removable control strip with large, high-contrast Home and Away
-labels, distinct +/− controls, and a separate red reset button. Make a
-full-size paper mock-up, then a small fit print based on the actual thread
-and cap. Check nut engagement, rear harness clearance, and free button
-travel and return before committing dimensions.
+The CAD check covers module insertion and screwdriver access. On a physical
+prototype, verify repeated removal, stability and continued scoring after an
+accidental ball strike. Aim for an assembled weight under 2 kg with the power
+source external. Follow the [wiring guide](../wiring/README.md) for power and
+the [test plan](../../docs/plan.md) for bench and gym checks.
