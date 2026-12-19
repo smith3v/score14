@@ -28,8 +28,8 @@ These are design values from the [OpenSCAD form study](score14-frame.scad).
 
 | Feature | Model dimensions |
 |---|---|
-| Frame | 360 wide × 242 deep. Deck surface stands 173.2 above the base (200 × cos 30°). |
-| Sloping face and bezel | 200 along the slope, 60° to the table. A centred 332 × 162 front opening lets the assembled module pass through. Bezel thickness is 2. |
+| Frame | 374 wide × 242 deep. Deck surface stands 173.2 above the base (200 × cos 30°). |
+| Sloping face and bezel | 200 along the slope, 60° to the table. A centred 354 × 162 front opening lets the assembled module pass through. Bezel thickness is 2. |
 | Rails, ribs and control deck | 7 × 7 rail pads, 5 internal web width, 4 end web width. The front centre web is offset 34 horizontally towards the rear. Deck is 42 front to back and 2.5 thick. |
 | Control centres | Across the width from frame centre, the four score buttons sit at −96, −64, +48 and +80. Reset sits at +135. All lie on the deck centreline. |
 
@@ -45,17 +45,21 @@ the thinner webs under impact on a representative assembly.
 
 ## Front-loading interface
 
-The 320 × 160 screen has 6 of nominal clearance per side and 1 at each end
-of the opening. The widest section of the plate that passes through is 328,
-leaving 2 per side. The six front ears stay outside the opening and sit on
-reinforced bosses. The M3 screw centres are at x = ±172, with three rows at
-42, 100 and 158 along the slope from the bottom. The ears have 3.4 clearance
-holes and the model has 4.2 pockets for metal inserts. Match the pockets to
-the selected inserts before printing.
+The 354 × 162 opening leaves 1 of nominal clearance per side around
+the flat 352-wide plate and 1 at each end of the screen. The panel face
+has 17 of open width per side for access to the recessed screws.
+
+The continuous side walls extend back from the bezel to 30.8 behind the
+display face. The ledges extend 14 inward from each edge of the opening
+and are 9 deep. The back of the plate seats on them 21.8 behind the
+display face. The M3 screw centres are at x = ±170, with three rows at
+42, 100 and 158 along the slope from the bottom. The plate has 3.4
+clearance holes. The ledges have provisional 4.2 pockets for metal inserts.
+Match the pockets to the selected inserts before printing.
 
 ## Mounting plate layout
 
-The proposed 320 × 140 × 3 plate is parallel to the LED face, with a 4 gap
+The proposed 352 × 140 × 3 plate is parallel to the LED face, with a 4 gap
 between the published panel body and the front face of the plate. The gap sets
 the modelled spacer length. Verify rear panel protrusions before sizing spacers.
 
