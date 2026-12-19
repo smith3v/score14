@@ -1,26 +1,8 @@
 # Single-panel frame dimensions
 
-All dimensions are in millimetres. Use the supplier dimensions below for
-layout. Final cutouts, standoffs and cable clearances depend on the parts
-received. Physical measurements are pending.
-
-## Panel and electronics
-
-| Part in the [BOM](../bom.md) | Published dimensions | What the frame must accommodate |
-|---|---|---|
-| Waveshare P5 panel 25848, one installed | 320 wide × 160 high × 14.8 deep | The side view gives the panel depth. Measure mounting insert locations, thread and usable depth, plus the rear projection with the HUB75 and VH4 cables seated. [Panel drawing](https://www.waveshare.com/img/devkit/accBoard/RGB-Matrix-P5-64x32/RGB-Matrix-P5-64x32-details-size.jpg) |
-| Waveshare ESP32-S3 driver 34422 | 50.01 × 42.00 outline, 42.54 between the two power-terminal centres. Side view shows projections of 5.60 and 8.50 on opposite sides of the 1.60 PCB, giving 15.70 total. | The two circular features are labelled 5V and GND. Keep both terminals accessible and check the mounting method with the screw pack. Allow additional room for the USB-C plug, HUB75 connection and wiring. [Controller drawing](https://docs.waveshare.com/assets/images/ESP32-S3-RGB-Matrix-details-size-d5ed61065e3026d02eedee0b5630553c.webp) |
-| Waveshare MCP23017 expander 15391 | 38 × 23 nominal board, Ø2.0 mounting holes | Locate hole centres and measure the installed height and the space to unplug the six-wire PH connector. [Waveshare manual, p. 2](https://www.mikrocontroller.net/attachment/614820/MCP2307_IO_Expansion_Board_User_Manual_EN.pdf#page=2) |
-| Plusivo Mini PCB, soldered assembly | Kit lists a Mini PCB. Its dimensions are unspecified. | Measure the supplied board, available mounting holes, tallest component and longest solder joint before placing supports. [Kit contents](https://eu.robotshop.com/products/plusivo-soldering-kit-w-diagonal-wire-cutter-eu-plug/) |
-| ELECFreaks EF10092 breadboard, prototype only | 83 × 55 footprint | Used during bench bring-up. The [wiring guide](../wiring/README.md) moves the assembly to the Mini PCB for installation. [Breadboard listing](https://eu.robotshop.com/products/white-solderless-prototype-pcb-board-breadboard-400-tie-points-83x55mm) |
-
-## Controls
-
-| Part | Published dimensions | Fit decision |
-|---|---|---|
-| SparkFun COM-11996 black (four) and COM-11992 red reset (one) | Family drawing shows a Ø5.77 cap, 5.75 barrel length, 9.94 nut across flats and 11.27 across corners. Cap tip to lug tip is about 27.3. | Verify barrel diameter, usable thread, washer and nut on each colour. A purchaser reported different red and black bodies. Allow room for soldered leads and a tool around the nut. [SparkFun drawing](https://cdn.sparkfun.com/datasheets/Components/Switches/com-11992.pdf) · [Part variation report](https://community.sparkfun.com/t/momentary-button-incorrect-documentation-and-image/65318) |
-| SparkFun COM-09276 maintained BLE toggle, candidate | Distributor lists Ø12.20 panel cutout and M12 × 0.75 bushing | A centred cutout leaves 14.9 of deck on each side. Check washer diameter, lever sweep and body depth after switch selection. [Switch listing](https://www.digikey.com/en/products/detail/sparkfun-electronics/09276/17828024) |
-| DFRobot DFR0031-B blue BLE indicator | 30 × 22 board | Orienting the 22 dimension front to back leaves 20 total within the deck footprint. Check adjacent ribs and measure LED centre, lens projection and Gravity plug clearance before cutting the opening. [DFRobot specification](https://www.dfrobot.com/product-472.html/) |
+All dimensions are in millimetres. See [component dimensions](README.md#component-dimensions)
+for supplier figures. Confirm mounting holes and mated cable clearances on the
+parts received.
 
 ## Existing frame geometry
 

@@ -3,18 +3,21 @@
 The [OpenSCAD model](score14-frame.scad) shows the frame and removable display
 module. The display is recessed to leave room for a future clear guard.
 
-## Key dimensions
+## Component dimensions
 
-| Feature | Nominal size (mm) |
+Catalogue values in millimetres. Confirm fit when the parts arrive.
+
+| Component | Mounting dimensions (mm) |
 | --- | --- |
-| Frame (width × depth × height to deck) | 374 × 242 × 173.2 |
-| Front opening | 354 × 162 |
-| Display | 320 × 160 × 14.8 |
-| Mounting plate | 352 × 140 × 3 |
-| Display recess behind bezel | 4 |
-| Control deck (depth × thickness) | 42 × 2.5 |
+| [Waveshare P5 display 25848](https://www.waveshare.com/img/devkit/accBoard/RGB-Matrix-P5-64x32/RGB-Matrix-P5-64x32-details-size.jpg) | 320 × 160 × 14.8 body |
+| [Waveshare ESP32-S3 driver 34422](https://docs.waveshare.com/assets/images/ESP32-S3-RGB-Matrix-details-size-d5ed61065e3026d02eedee0b5630553c.webp) | 50.01 × 42 outline, 15.7 total depth, 42.54 between power terminal centres |
+| [Waveshare MCP23017 15391](https://www.mikrocontroller.net/attachment/614820/MCP2307_IO_Expansion_Board_User_Manual_EN.pdf#page=2) | 38 × 23 board, Ø2 mounting holes |
+| [SparkFun score and reset buttons](https://cdn.sparkfun.com/datasheets/Components/Switches/com-11992.pdf) | 5.75 barrel length, 9.94 nut across flats, 27.3 tip to solder lug |
+| [DFRobot DFR0031-B BLE indicator](https://www.dfrobot.com/product-472.html/) | 30 × 22 board |
+| Plusivo Mini PCB | Measure the supplied board and populated height |
 
-See the [dimension reference](dimensions.md) for component and mounting details.
+The button figures come from the family drawing. Check both colours before
+drilling. See the [frame dimensions](dimensions.md) for the enclosure geometry.
 
 ## Assembly
 
