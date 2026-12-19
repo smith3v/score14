@@ -17,8 +17,8 @@ The continuous front side walls join the base at the bottom. At each upper
 corner, a solid web spans the full depth of the control deck and blends into
 the rear rib. Cross rails run along the front and back
 of the base and under both long edges of the deck. The model uses 9 mm
-perimeter rail stock, 10 mm end webs, 7 mm internal braces and a 2 mm
-front bezel.
+perimeter rail stock, 10 mm end webs, three 12 mm wide centre webs,
+7 mm diagonal braces and a 2 mm front bezel.
 The assembled scoreboard must survive an accidental ball
 strike, including a hit to the display face. Verify on a representative
 assembly that the frame, display and board mounts stay intact and scoring

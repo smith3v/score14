@@ -30,7 +30,7 @@ These are design values from the [OpenSCAD form study](score14-frame.scad).
 |---|---|
 | Frame | 374 wide × 242 deep. Deck surface stands 173.2 above the base (200 × cos 30°). |
 | Sloping face and bezel | 200 along the slope, 60° to the table. A centred 354 × 162 front opening lets the assembled module pass through. Bezel thickness is 2. |
-| Rails, ribs and control deck | 9 × 9 perimeter rail pads, 7 × 7 internal braces, 10 end web width. The front centre web is offset 34 horizontally towards the rear. Deck is 42 front to back and 2.5 thick between its perimeter rails. A full-depth, 10-wide solid web closes each upper corner into the rear rib. |
+| Rails, ribs and control deck | 9 × 9 perimeter rail pads, 7 × 7 diagonal braces, 10 end web width. The three centre webs use 12 × 7 pads. The front centre web is offset 34 horizontally towards the rear. Deck is 42 front to back and 2.5 thick between its perimeter rails. A full-depth, 10-wide solid web closes each upper corner into the rear rib. |
 | Control centres | Across the width from frame centre, the four score buttons sit at −96, −64, +48 and +80. Reset sits at +135. All lie on the deck centreline. |
 
 The frame clears the nominal 320 × 160 × 14.8 panel body in the OpenSCAD

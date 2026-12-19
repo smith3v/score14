@@ -22,6 +22,7 @@ rail = 9;
 brace_stock = 7;
 rib = 7;
 end_rib = 10;
+centre_rib = 12;
 centre_web_setback = 34; // Horizontal offset behind the panel
 panel_bottom = (face_length - display_height) / 2;
 
@@ -80,7 +81,7 @@ module frame() {
     translate([-half, crest, height-deck_thickness]) cube([width, deck_depth, deck_thickness]);
     // Transverse webs outline the side profile and carry the button deck.
     for (k = [0:bays]) {
-        w = (k == 0 || k == bays) ? end_rib : rib;
+        w = (k == 0 || k == bays) ? end_rib : centre_rib;
         x = -half + end_rib/2 + k*(width-end_rib)/bays;
         stock = (k == 0 || k == bays) ? rail : brace_stock;
         setback = (k == 0 || k == bays) ? 0 : centre_web_setback;
