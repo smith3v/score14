@@ -19,10 +19,18 @@ strike, including a hit to the display face. Verify on a representative
 assembly that the frame, display and board mounts stay intact and scoring
 still works. Impact resistance has yet to be tested.
 
-Mount all circuit boards behind the display. During detailed design, check
-that each board can pass through an opening, a driver can reach every
-fastener, and the harnesses can be connected and removed. Use the actual
-boards and connectors to decide whether a rear brace needs to be removable.
+## Removable mounting plate
+
+A single plate spans the rear of the display. The panel attaches to its front
+face on spacers, and the ESP32-S3 driver, MCP23017 and soldered Mini PCB attach
+to its rear face on standoffs. Two separate openings serve the HUB75 ribbon and
+the VH4 panel power harness. Reserve rear access for a connector bracket and
+strain relief at each opening.
+
+The model shows the plate and provisional connector and board envelopes.
+Use the actual panel inserts, mated connectors and boards to lay out the
+fasteners, brackets and plate-to-frame attachment. Check whether the assembled
+plate can be installed and removed or a rear brace needs to come off first.
 
 ## Design after the bench test
 

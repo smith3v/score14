@@ -13,7 +13,7 @@ bezel_thickness = 2;
 rail = 7;
 rib = 5;
 end_rib = 4;
-centre_web_setback = 27; // Horizontal offset behind the panel
+centre_web_setback = 34; // Horizontal offset behind the panel
 panel_bottom = (face_length - display_height) / 2;
 
 height = face_length * cos(tilt);
@@ -71,6 +71,44 @@ module panel() {
     face_plane() translate([-display_width/2,panel_bottom,-display_depth])
         cube([display_width,display_height,display_depth]);
 }
+// Removable carrier in panel coordinates. Interface positions are for layout.
+carrier_width = 320;
+carrier_height = 140;
+carrier_thickness = 3;
+carrier_gap = 4;
+carrier_front = -display_depth-carrier_gap;
+carrier_back = carrier_front-carrier_thickness;
+// [x centre, height along the face, opening width, opening height]
+hub75_opening = [-105, 100, 34, 16];
+power_opening = [105, 100, 22, 16];
+
+module carrier() {
+    face_plane() difference() {
+        translate([-carrier_width/2,(face_length-carrier_height)/2,carrier_back])
+            cube([carrier_width,carrier_height,carrier_thickness]);
+        for (opening = [hub75_opening, power_opening])
+            translate([opening[0]-opening[2]/2,opening[1]-opening[3]/2,carrier_back-1])
+                cube([opening[2],opening[3],carrier_thickness+2]);
+    }
+}
+
+// Separate keepout envelopes for carrier-side connectors and boards.
+module rear_envelope(x, y, w, h, depth, gap) {
+    face_plane() translate([x-w/2,y-h/2,carrier_back-gap-depth])
+        cube([w,h,depth]);
+}
+
+module connector_envelopes() {
+    for (opening = [hub75_opening, power_opening])
+        rear_envelope(opening[0],opening[1],opening[2]-2,opening[3]-2,10,0);
+}
+
+module board_envelopes() {
+    rear_envelope(-62,105,50.01,42,15.7,5); // ESP32-S3 driver
+    rear_envelope(58,110,38,23,10,5);      // MCP23017 expander
+    rear_envelope(60,64,76,25,14,5);       // Reserved Mini PCB area
+}
+
 module glyph(segments) {
     // Seven segments, ordered clockwise from the top, then the middle.
     bars = [[0,42,38,7],[16,21,7,37],[16,-21,7,37],
@@ -100,6 +138,9 @@ reset_position = 135;
 
 color("SlateGray") frame();
 color("#16222b") panel();
+color("LightSlateGray") carrier();
+color("Gainsboro") connector_envelopes();
+color("SeaGreen") board_envelopes();
 color("Orange") score();
 color("DimGray") caps(button_positions);
 color("FireBrick") caps([reset_position]);

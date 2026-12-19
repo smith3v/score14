@@ -30,7 +30,7 @@ These are design values from the [OpenSCAD form study](score14-frame.scad).
 |---|---|
 | Frame | 330 wide × 242 deep. Deck surface stands 173.2 above the base (200 × cos 30°). |
 | Sloping face and bezel | 200 along the slope, 60° to the table. A centred 321 × 161 aperture leaves a proposed 0.5 gap around the panel. Bezel thickness is 2. |
-| Rails, ribs and control deck | 7 × 7 rail pads, 5 internal web width, 4 end web width. The front centre web is offset 27 horizontally towards the rear. Deck is 42 front to back and 2.5 thick. |
+| Rails, ribs and control deck | 7 × 7 rail pads, 5 internal web width, 4 end web width. The front centre web is offset 34 horizontally towards the rear. Deck is 42 front to back and 2.5 thick. |
 | Control centres | Across the width from frame centre, the four score buttons sit at −96, −64, +48 and +80. Reset sits at +135. All lie on the deck centreline. |
 
 The frame clears the nominal 320 × 160 × 14.8 panel body in the OpenSCAD
@@ -42,6 +42,24 @@ The proposed deck leaves 3.25 of the published 5.75 barrel length for the
 washer and nut. Check usable thread and free button travel with both button
 colours on a 2.5-thick fit sample. Check deck flex under a button press and
 the thinner webs under impact on a representative assembly.
+
+## Mounting plate layout
+
+The proposed 320 × 140 × 3 plate is parallel to the LED face, with a 4 gap
+between the published panel body and the front face of the plate. The gap sets
+the modelled spacer length. Verify rear panel protrusions before sizing spacers.
+
+Measured in the model from the centre of the frame across its width and from
+the bottom of the sloping face along its height, the HUB75 opening is centred at
+(−105, 100) and reserved at 34 × 16. The panel power opening is centred at
+(+105, 100) and reserved at 22 × 16. These are layout allowances. Locate them
+from the actual connectors and allow for socket retention, plug withdrawal and
+cable bend. Keep the two harnesses independently serviceable.
+
+The controller and expander use their published board footprints for the rear
+layout. The 76 × 25 Mini PCB envelope reserves space pending measurement.
+The rear connector blocks represent layout space. Select the panel-mount hardware after measuring
+the supplied plugs.
 
 ## Measurements for the next CAD revision
 
