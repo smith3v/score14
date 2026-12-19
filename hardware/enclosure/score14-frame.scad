@@ -66,13 +66,16 @@ module frame() {
     }
     for (a = [front, toe, crown, heel])
         beam(-half+rib/2, a, half-rib/2, a, rib);
-    // Tie the tops of the recessed side walls into the control deck.
+    // Fill each upper corner between the front side wall, deck and rear rib.
     for (side = [-1,1])
         scale([side,1,1]) hull() {
             face_plane() translate([half-end_rib,face_length-22,carrier_back])
-                cube([end_rib,10,9]);
+                cube([end_rib,10,rail]);
             translate([half-end_rib,crest,height-rail])
-                cube([end_rib,2*rail,rail]);
+                cube([end_rib,deck_depth,rail]);
+            // Follow the rear rib down one pad height to close the corner.
+            translate([half-end_rib,heel[0]+rail*tan(tilt),heel[1]-rail])
+                cube([end_rib,rail,rail]);
         }
     translate([-half, crest, height-deck_thickness]) cube([width, deck_depth, deck_thickness]);
     // Transverse webs outline the side profile and carry the button deck.

@@ -13,8 +13,9 @@ The front centre web sits behind the full-depth panel. The control caps
 indicate positions only. Viewing angle, stability and button hardware
 clearance still need a physical mock-up.
 
-The continuous front side walls join the base at the bottom and blend
-into the control deck at the top. Cross rails run along the front and back
+The continuous front side walls join the base at the bottom. At each upper
+corner, a solid web spans the full depth of the control deck and blends into
+the rear rib. Cross rails run along the front and back
 of the base and under both long edges of the deck. The model uses 9 mm
 perimeter rail stock, 10 mm end webs, 7 mm internal braces and a 2 mm
 front bezel.
