@@ -47,13 +47,19 @@ Confirm the insert fit, screw length, clamp load, actual board mounts and
 plug access on a physical mock-up. Test repeated insertion and removal and
 check the mounts after an impact test.
 
+### Space for a future front guard
+
+The display face sits 4 mm behind the bezel, measured perpendicular to
+the sloping face. This is the nominal space for an acrylic guard and an
+air gap. Check the installed display height and guard deflection before
+choosing the sheet thickness and locating its retainers.
+
 ## Design after the bench test
 
 - Use a lightweight ribbed PETG perimeter frame with soft corner protection
   rather than a solid, heavy back panel. Use the panel mounting holes,
   standoffs for the controller, nuts for the buttons, and strain relief for
-  the harnesses. Leave service access and ventilation. A clear polycarbonate
-  front guard is an option; check thickness on a mock-up.
+  the harnesses. Leave service access and ventilation.
 - Check the printer's build volume and measure the actual mounting holes
   and connectors before splitting the frame for printing.
 

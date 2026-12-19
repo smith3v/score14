@@ -3,6 +3,7 @@ width = 374;
 display_width = 320;
 display_height = 160;
 display_depth = 14.8;
+display_recess = 4;    // Behind bezel face, measured normal to the display
 opening_width = 354;
 opening_height = 162;
 mount_x = 170;
@@ -38,7 +39,7 @@ carrier_width = 352;
 carrier_height = 140;
 carrier_thickness = 3;
 carrier_gap = 4;
-carrier_front = -display_depth-carrier_gap;
+carrier_front = -display_recess-display_depth-carrier_gap;
 carrier_back = carrier_front-carrier_thickness;
 
 // A rib joins two rectangular pads. Each anchor gives its front/lower corner.
@@ -106,7 +107,7 @@ module side_ribs() {
 // Display and score are visual references. Panel body follows the supplier outline.
 module face_plane() { rotate([90-tilt,0,0]) children(); }
 module panel() {
-    face_plane() translate([-display_width/2,panel_bottom,-display_depth])
+    face_plane() translate([-display_width/2,panel_bottom,-display_recess-display_depth])
         cube([display_width,display_height,display_depth]);
 }
 // [x centre, height along the face, opening width, opening height]
@@ -151,7 +152,7 @@ module glyph(segments) {
     }
 }
 module score() {
-    face_plane() translate([0,face_length/2,0]) {
+    face_plane() translate([0,face_length/2,-display_recess]) {
         translate([-104,0,0]) glyph([1,2]);
         translate([-54,0,0]) glyph([0,1,6,4,3]);
         for (y=[-14,14]) translate([-4,y,0]) cube([8,8,0.5]);

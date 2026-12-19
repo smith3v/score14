@@ -49,10 +49,10 @@ The 354 × 162 opening leaves 1 of nominal clearance per side around
 the flat 352-wide plate and 1 at each end of the screen. The panel face
 has 17 of open width per side for access to the recessed screws.
 
-The continuous side walls extend back from the bezel to 30.8 behind the
-display face. The ledges extend 14 inward from each edge of the opening
-and are 9 deep. The back of the plate seats on them 21.8 behind the
-display face. The M3 screw centres are at x = ±170, with three rows at
+The display face is recessed 4 behind the bezel, measured normal to the
+sloping face. The continuous side walls extend 34.8 back from the bezel.
+The ledges extend 14 inward from each edge of the opening and are 9 deep.
+The back of the plate seats on them 25.8 behind the bezel. The M3 screw centres are at x = ±170, with three rows at
 42, 100 and 158 along the slope from the bottom. The plate has 3.4
 clearance holes. The ledges have provisional 4.2 pockets for metal inserts.
 Match the pockets to the selected inserts before printing.
