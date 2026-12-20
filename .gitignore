@@ -13,3 +13,7 @@ xcuserdata/
 /hardware/enclosure/**/*.usdz
 /hardware/enclosure/**/*.stl
 /hardware/enclosure/**/*.3mf
+
+# Local firmware tooling
+/firmware/.venv/
+/firmware/.platformio/

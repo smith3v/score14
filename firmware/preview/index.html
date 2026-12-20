@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score14 panel preview</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+  body { max-width: 46rem; margin: 3rem auto; padding: 0 1rem; }
+  canvas { display: block; width: min(100%, 640px); height: auto;
+           image-rendering: pixelated; border: 1px solid #707070; background: #000; }
+  p { line-height: 1.5; }
+  button { padding: .6rem .8rem; margin: .25rem .25rem .25rem 0; }
+</style>
+<h1>Score14 panel preview</h1>
+<p>One 64 × 32 panel, drawn by the firmware renderer.</p>
+<canvas id="panel" width="64" height="32" aria-label="Scoreboard framebuffer"></canvas>
+<p>
+  <button type="button" data-command="1">Home + (Q)</button>
+  <button type="button" data-command="2">Home − (A)</button>
+  <button type="button" data-command="3">Away + (P)</button>
+  <button type="button" data-command="4">Away − (L)</button>
+  <button type="button" data-command="5">Reset (R)</button>
+</p>
+<p id="status" role="status"></p>
+<script>
+  const context = document.querySelector('#panel').getContext('2d');
+  const status = document.querySelector('#status');
+  const pixels = context.createImageData(64, 32);
+  const keys = {q: 1, a: 2, p: 3, l: 4, r: 5};
+  const pending = [];
+
+  document.addEventListener('keydown', (event) => {
+    const command = keys[event.key.toLowerCase()];
+    if (command && !event.repeat && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      pending.push(command);
+    }
+  });
+  document.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => pending.push(Number(button.dataset.command)));
+  });
+
+  async function redraw() {
+    try {
+      const command = pending.shift();
+      const request = command
+        ? fetch('/input/' + command, {method: 'POST'})
+        : fetch('/frame');
+      const response = await request;
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const rgb = new Uint8Array(await response.arrayBuffer());
+      if (rgb.length !== 64 * 32 * 3) throw new Error('Invalid frame size');
+      for (let src = 0, dest = 0; src < rgb.length; src += 3, dest += 4) {
+        pixels.data[dest] = rgb[src];
+        pixels.data[dest + 1] = rgb[src + 1];
+        pixels.data[dest + 2] = rgb[src + 2];
+        pixels.data[dest + 3] = 255;
+      }
+      context.putImageData(pixels, 0, 0);
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = 'Preview unavailable: ' + error.message;
+    }
+    setTimeout(redraw, pending.length ? 0 : 33);
+  }
+  redraw();
+</script>

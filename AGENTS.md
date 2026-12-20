@@ -25,5 +25,18 @@
   When adding BLE, update the protocol documentation and both endpoints
   together. Test stale or duplicate snapshots, reconnection, and the
   one-active-scorer rule. Record what was not verified on real devices.
+
 - Prefer small, focused commits. Do not report a green build or successful
   hardware test unless it was actually run.
+
+## Development practices
+
+- KISS: use the simplest design that meets the current requirements.
+- Use idiomatic C++: prefer value types, explicit ownership, RAII, and
+  standard-library types supported by the configured toolchain.
+- Reuse the framebuffer without per-frame allocations. Keep input
+  responsive during animation. Pass time explicitly; do not sleep in tests.
+- Pin dependencies and isolate tooling per project (e.g. Python `.venv`
+  and a local PlatformIO core directory). Keep these out of Git.
+- Keep firmware tests runnable locally without CI or hardware. Document
+  reproducible setup and commands in the relevant README.
