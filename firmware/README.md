@@ -29,6 +29,12 @@ Open <http://127.0.0.1:8765> to see the actual 64 × 32 framebuffer enlarged. Q/
 
 ## Build and flash
 
+The Waveshare module has 32 MB of octal flash and 16 MB of octal PSRAM.
+The PlatformIO target overrides the generic DevKitC memory settings
+with `opi_opi`, selecting the Arduino OPI bootloader and SDK. It reports
+the full physical flash size but uses the stock 8 MB partition layout:
+the prototype needs neither additional partitions nor PSRAM allocations.
+
 ```sh
 pio run -e waveshare_matrix
 pio device list
