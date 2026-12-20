@@ -25,23 +25,18 @@
   When adding BLE, update the protocol documentation and both endpoints
   together. Test stale or duplicate snapshots, reconnection, and the
   one-active-scorer rule. Record what was not verified on real devices.
-## Development practices
-
-- Keep it simple (KISS). Solve the current requirement with the smallest
-  clear design. Prefer straightforward code over abstractions for future
-  features, and keep hardware-independent logic testable on a Mac.
-- Use idiomatic C++ supported by the configured toolchain. Prefer explicit
-  ownership, RAII where resources need managing, const-correct interfaces,
-  and standard-library types over custom machinery. Avoid unnecessary
-  dynamic allocation in firmware hot paths.
-- Keep dependencies minimal and explicit. Declare and pin required tool
-  and library versions in the project configuration. Use project-local
-  tooling and caches where practical, such as a Python `.venv` and an
-  isolated PlatformIO core directory. Do not require global pip installs
-  or commit downloaded dependencies, local environments, or build output.
-- Keep the firmware tests runnable locally without GitHub Actions or a
-  connected board. Document prerequisites, setup, and repeatable commands in
-  the relevant README. CI may run those same commands later.
 
 - Prefer small, focused commits. Do not report a green build or successful
   hardware test unless it was actually run.
+
+## Development practices
+
+- KISS: use the simplest design that meets the current requirements.
+- Use idiomatic C++: prefer value types, explicit ownership, RAII, and
+  standard-library types supported by the configured toolchain.
+- Reuse the framebuffer without per-frame allocations. Keep input
+  responsive during animation. Pass time explicitly; do not sleep in tests.
+- Pin dependencies and isolate tooling per project (e.g. Python `.venv`
+  and a local PlatformIO core directory). Keep these out of Git.
+- Keep firmware tests runnable locally without CI or hardware. Document
+  reproducible setup and commands in the relevant README.
